@@ -19,7 +19,7 @@ let favorites=new Set();try{const v=JSON.parse(localStorage.getItem('ferrari-fav
 let featureIds=[];
 let inventoryState='loading';
 const inventoryUI=window.FerrariInventory;
-const featuredOrder=['sinfonia','atlas','vision','line-praca','mob-barra','origem','mob-campo','iconico','line-parada','serena','altus','villagio','view','nostro'];
+const featuredOrder=['vision','origem','view','sinfonia','atlas','line-praca','mob-barra','origem','mob-campo','iconico','line-parada','serena','altus','villagio','view','nostro'];
 const regions={all:'Todas as regiões',sul:'Zona Sul',leste:'Zona Leste',oeste:'Zona Oeste',norte:'Zona Norte',jundiai:'Jundiaí'};
 const bedsLabel=p=>p.beds.length>1?p.beds.join(', ').replace(/, (\d+)$/,' e $1')+' dormitórios':p.beds.length===1?`${p.beds[0]} dormitório${p.beds[0]>1?'s':''}`:escapeHTML(p.inventory.options[0].label);
 let toastTimer;
@@ -27,7 +27,7 @@ function toast(text){$('#toast').textContent=text;$('#toast').classList.add('sho
 function persistFavorites(){try{localStorage.setItem('ferrari-favorites',JSON.stringify([...favorites]))}catch{}updateSavedCounter()}
 function updateSavedCounter(){const count=$('#saved-count');count.textContent=favorites.size;count.hidden=favorites.size===0;$('#saved-btn').setAttribute('aria-label',`Ver ${favorites.size} ${favorites.size===1?'imóvel':'imóveis'} favorito${favorites.size!==1?'s':''}`)}
 const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-function filteredProperties(){let result=properties.filter(p=>(filters.region==='all'||p.region===filters.region)&&(filters.beds==='all'||p.beds.includes(+filters.beds))&&(filters.status==='all'||p.status===filters.status)&&(!filters.campaign||p.inventory.blackNovember?.discount)&&(!filters.saved||favorites.has(p.id))&&(!(filters.q||'').trim()||normalize(p.name+' '+p.neighborhood+' '+p.regionLabel+' '+p.city).includes(normalize(filters.q.trim()))));switch($('#sort-select').value){case'name':result.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));break;case'area':result.sort((a,b)=>b.maxArea-a.maxArea);break;case'ready':result.sort((a,b)=>(a.status==='Pronto para morar'?-1:0)-(b.status==='Pronto para morar'?-1:0));break;default:result.sort((a,b)=>featuredOrder.indexOf(a.id)-featuredOrder.indexOf(b.id));}return result}
+function filteredProperties(){let result=properties.filter(p=>(filters.region==='all'||p.region===filters.region)&&(filters.beds==='all'||p.beds.includes(+filters.beds))&&(filters.status==='all'||p.status===filters.status)&&(!filters.saved||favorites.has(p.id))&&(!(filters.q||'').trim()||normalize(p.name+' '+p.neighborhood+' '+p.regionLabel+' '+p.city).includes(normalize(filters.q.trim()))));switch($('#sort-select').value){case'name':result.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));break;case'area':result.sort((a,b)=>b.maxArea-a.maxArea);break;case'ready':result.sort((a,b)=>(a.status==='Pronto para morar'?-1:0)-(b.status==='Pronto para morar'?-1:0));break;default:result.sort((a,b)=>featuredOrder.indexOf(a.id)-featuredOrder.indexOf(b.id));}return result}
 function renderCards(){if(inventoryState!=='ready')return;const result=filteredProperties();const shown=result.slice(0,visibleCount);$('#property-grid').innerHTML=shown.map(p=>`<article class="property-card"><div class="card-image-wrap"><a class="image-open" href="/imoveis/${p.id}/" data-open="${p.id}" aria-label="Conhecer ${p.name}"><img class="card-image" src="${p.image}" alt="Perspectiva ilustrativa de ${p.name}" loading="lazy" width="700" height="440" ${window.FerrariUI.imageAttributes(p)}></a><span class="status-badge ${p.status==='Lançamento'?'launch':p.status==='Pronto para morar'?'ready':''}">${p.status}</span><button class="favorite" data-save="${p.id}" aria-label="${favorites.has(p.id)?'Remover':'Salvar'} ${p.name} ${favorites.has(p.id)?'dos':'nos'} favoritos" aria-pressed="${favorites.has(p.id)}">${icon('heart')}</button></div><div class="card-body"><p class="card-location">${icon('pin')} ${p.neighborhood} · ${p.region==='jundiai'?'Jundiaí':p.regionLabel}</p><a class="card-title" href="/imoveis/${p.id}/" data-open="${p.id}"><h3>${p.name}</h3></a><p class="card-highlight">${p.highlight}</p><div class="card-specs"><span>${icon('bed')}${bedsLabel(p)}</span><span>${icon('area')}${p.area?p.area+' m²':'Metragem sob consulta'}</span></div><p class="inventory-summary"><strong>${inventoryUI.price(p.inventory.price)}</strong><small>${inventoryUI.stock(p.inventory.units)}</small></p>${inventoryUI.offerHTML(p.inventory)}<div class="card-footer"><label class="compare-option"><input type="checkbox" aria-label="Comparar ${p.name}" data-compare="${p.id}" ${compare.has(p.id)?'checked':''}> Comparar</label><a class="card-more" href="/imoveis/${p.id}/" data-open="${p.id}">Conheça o imóvel ${icon('arrow-up-right')}</a></div></div></article>`).join('');$('#empty-state').hidden=result.length>0;$('#result-count').textContent=`${result.length} empreendimento${result.length!==1?'s':''}${filters.saved?' favorito'+(result.length!==1?'s':''):''}${result.length>shown.length?` · ${shown.length} em exibição`:''}`;$('#load-more').hidden=result.length<=visibleCount;document.querySelectorAll('[data-region]').forEach(b=>{const active=b.dataset.region===filters.region;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active)});$('#favorites-filter').setAttribute('aria-pressed',filters.saved);$('#region-select').value=filters.region;$('#beds-select').value=filters.beds;$('#status-select').value=filters.status; updateFilterUX();}
 function scrollToCatalog(){document.getElementById('imoveis').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
 function resetFilters(){filters={region:'all',beds:'all',status:'all',saved:false,q:''};visibleCount=6;$('#sort-select').value='featured';renderCards()}
@@ -70,14 +70,10 @@ hydrateIcons();hydrateLinks();updateSavedCounter();initEvents();
 const phaseKeys={'Lançamento':'lancamento','Em obras':'obras','Pronto para morar':'pronto'};
 const phaseValues={lancamento:'Lançamento',obras:'Em obras',pronto:'Pronto para morar'};
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function restoreFilterURL(){const u=new URL(location.href);const r=u.searchParams.get('regiao'),b=u.searchParams.get('dormitorios'),phase=u.searchParams.get('fase'),sort=u.searchParams.get('ordem');filters={region:Object.hasOwn(regions,r)?r:'all',beds:['1','2','3'].includes(b)?b:'all',status:phaseValues[phase]||'all',saved:false,campaign:u.searchParams.get('campanha')==='black-november',q:(u.searchParams.get('busca')||'').slice(0,120)};if(['featured','name','area','ready'].includes(sort))$('#sort-select').value=sort;$('#catalog-search').value=filters.q;}
+function restoreFilterURL(){const u=new URL(location.href);const r=u.searchParams.get('regiao'),b=u.searchParams.get('dormitorios'),phase=u.searchParams.get('fase'),sort=u.searchParams.get('ordem');filters={region:Object.hasOwn(regions,r)?r:'all',beds:['1','2','3'].includes(b)?b:'all',status:phaseValues[phase]||'all',saved:false,campaign:false,q:(u.searchParams.get('busca')||'').slice(0,120)};if(['featured','name','area','ready'].includes(sort))$('#sort-select').value=sort;$('#catalog-search').value=filters.q;}
 function updateFilterUX(){
  const q=filters.q||'';if(document.activeElement!==$('#catalog-search'))$('#catalog-search').value=q;
  const chips=[];if(filters.region!=='all')chips.push(['region',regions[filters.region]]);if(filters.beds!=='all')chips.push(['beds',filters.beds+' dormitório'+(filters.beds!=='1'?'s':'')]);if(filters.status!=='all')chips.push(['status',filters.status]);if(q.trim())chips.push(['q','Busca: '+q.trim()]);if(filters.saved)chips.push(['saved','Favoritos']);
- const campaignButton=$('#november-filter');
- campaignButton.setAttribute('aria-pressed',Boolean(filters.campaign));
- campaignButton.textContent=filters.campaign?'Ver todos os imóveis':'Filtrar ofertas';
- if(filters.campaign)chips.push(['campaign','Black November']);
  $('#active-filters').innerHTML=chips.map(([key,label])=>`<button data-remove-filter="${key}" aria-label="Remover filtro ${escapeHTML(label)}">${escapeHTML(label)} ${icon('x')}</button>`).join('')+(chips.length>1?'<button class="clear-all-filters" data-reset-filters>Limpar tudo</button>':'');
  const url=new URL(location.href);for(const key of ['regiao','dormitorios','fase','busca','ordem','campanha'])url.searchParams.delete(key);if(filters.region!=='all')url.searchParams.set('regiao',filters.region);if(filters.beds!=='all')url.searchParams.set('dormitorios',filters.beds);if(filters.status!=='all')url.searchParams.set('fase',phaseKeys[filters.status]);if(q.trim())url.searchParams.set('busca',q.trim());if(filters.campaign)url.searchParams.set('campanha','black-november');if($('#sort-select').value!=='featured')url.searchParams.set('ordem',$('#sort-select').value);if(url.href!==location.href)history.replaceState(null,'',url);
  if(!filteredProperties().length){$('#empty-state h3').textContent=filters.saved?'Sua seleção começa aqui.':'Vamos ampliar as possibilidades?';$('#empty-state p').textContent=filters.saved?'Toque no coração de um imóvel para guardar suas opções favoritas.':'Não encontramos imóveis com essa combinação. Experimente ajustar os filtros.';}
@@ -92,11 +88,6 @@ function initRefinements(){
   const chip=e.target.closest('[data-remove-filter]');if(chip){const key=chip.dataset.removeFilter;filters[key]=key==='saved'||key==='campaign'?false:key==='q'?'':'all';visibleCount=6;renderCards();$('#catalog-search').focus({preventScroll:true})}
   if(e.target.closest('[data-reset-filters]')){resetFilters();$('#catalog-search').focus({preventScroll:true})}
   const share=e.target.closest('[data-share]');if(share){const p=properties.find(p=>p.id===share.dataset.share);if(p)window.FerrariUI.share(p.name,new URL(`/imoveis/${p.id}/`,document.querySelector('link[rel=canonical]').href).href,share,toast);}
- });
- $('#november-filter').addEventListener('click',()=>{
-  const enable=!filters.campaign;
-  resetFilters();
-  if(enable){filters.campaign=true;visibleCount=properties.length;renderCards()}
  });
  window.addEventListener('popstate',()=>{restoreFilterURL();renderCards()});
 }
@@ -116,13 +107,8 @@ async function startCatalog() {
    delivery:entry.delivery,
    status:entry.delivery==='Entregue'?'Pronto para morar':p.status};
  });
- const highestDiscount=Math.max(0,...properties.map(p=>p.inventory.blackNovember?.discount||0));
- $('#november-campaign').hidden=!highestDiscount;
- if(highestDiscount)$('#november-maximum').textContent=inventoryUI.money(highestDiscount);
- else filters.campaign=false;
- if(filters.campaign)visibleCount=properties.length;
  inventoryState='ready';
- featureIds=['sinfonia','vision','mob-barra'].filter(id=>properties.some(p=>p.id===id));
+ featureIds=['vision','origem','view'].filter(id=>properties.some(p=>p.id===id));
  if(!featureIds.length && properties.length) featureIds=[properties[0].id];
  $('.hero-feature').hidden=!featureIds.length;
  $('#hero-prev').hidden=$('#hero-next').hidden=featureIds.length<2;

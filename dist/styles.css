@@ -185,3 +185,29 @@
   .instagram-profile-copy > span:last-child { font-size: 10px; }
   .instagram-profile > img { width: 48px; height: 48px; }
 }
+
+/* Campanha de Natal Ferrari · dezembro 2026 */
+.seasonal-promo{display:flex;align-items:center;gap:7px;color:#f1d9a0!important;font-size:9px;letter-spacing:.35px;white-space:nowrap}
+.seasonal-promo strong{font-size:8px;letter-spacing:1.15px;color:#f2d69a}
+.seasonal-promo .icon{width:12px;height:12px}
+.hero-christmas{background:#14251d}
+.hero-christmas .hero-media{left:28%;opacity:.94}
+.hero-christmas .hero-shade{background:linear-gradient(90deg,#15291f 0%,rgba(21,41,31,.98) 22%,rgba(21,41,31,.72) 43%,rgba(21,41,31,.06) 78%),linear-gradient(0deg,rgba(12,27,19,.76),transparent 58%)}
+.hero-christmas:after{content:'✦';position:absolute;right:7%;top:9%;font-family:Georgia,serif;font-size:34px;color:#e7c98d;opacity:.72;text-shadow:0 0 22px #e7c98d55;pointer-events:none}
+.hero-christmas .hero-copy{position:relative;z-index:1}
+.hero-christmas .eyebrow{color:#e6c98d}
+.hero-christmas .hero-cta{background:#b7242d}
+.christmas-campaign{display:flex;align-items:center;justify-content:space-between;gap:28px;margin:0 0 30px;padding:27px 32px;border-radius:4px;background:radial-gradient(circle at 85% 20%,#ffffff12 0 1px,transparent 2px),linear-gradient(115deg,#172d22,#263b2c 65%,#17271f);color:#fff;border:1px solid #d5b77955;box-shadow:0 10px 28px #18291c12}
+.christmas-copy{max-width:700px}
+.christmas-copy .campaign-kicker{font-size:9px;letter-spacing:1.8px;color:#e5c78b;margin-bottom:8px}
+.christmas-copy h3{font-size:24px;line-height:1.2;font-weight:500;letter-spacing:-.5px;margin-bottom:8px}
+.christmas-copy p:not(.campaign-kicker){font-size:12px;color:#e0e8df;line-height:1.7}
+.christmas-copy small{display:block;margin-top:8px;font-size:9px;color:#c4d0c1}
+.christmas-campaign .btn{flex-shrink:0;background:#e2c48a;color:#1c2b21}
+.team-seasonal-note{display:flex;align-items:center;gap:16px;margin:26px 0 48px;padding:22px 25px;background:linear-gradient(110deg,#183126,#263d30);border:1px solid #c9aa6c55;border-radius:4px;color:#fff}
+.team-seasonal-note .seasonal-mark{font-family:Georgia,serif;color:#e4c78f;font-size:29px}
+.team-seasonal-note strong{display:block;font-size:13px;font-weight:600;letter-spacing:.2px}
+.team-seasonal-note p{font-size:11px;color:#d9e2d7;margin-top:3px}
+.team-seasonal-note a{margin-left:auto;color:#f1d8a5;font-size:11px;white-space:nowrap}
+@media(max-width:900px){.seasonal-promo{font-size:8px}.christmas-campaign{padding:24px;gap:18px}.christmas-copy h3{font-size:21px}}
+@media(max-width:600px){.topbar .seasonal-promo{display:none}.hero-christmas .hero-media{left:0}.hero-christmas .hero-shade{background:linear-gradient(90deg,#14271af0,#1e30209c 65%,#17281b45),linear-gradient(0deg,#1b2b22,transparent 65%)}.hero-christmas:after{right:9%;top:7%;font-size:27px}.christmas-campaign{display:block;padding:23px 20px;margin-bottom:22px}.christmas-copy h3{font-size:21px}.christmas-campaign .btn{margin-top:17px;width:100%}.team-seasonal-note{align-items:flex-start;padding:18px;margin:22px 0 35px}.team-seasonal-note .seasonal-mark{font-size:23px}.team-seasonal-note p{font-size:10px}.team-seasonal-note a{font-size:10px;margin-left:0;align-self:center}}

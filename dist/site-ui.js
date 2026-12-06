@@ -39,7 +39,12 @@ function initMotion(){
  });
  preference.addEventListener('change',event=>{if(event.matches){observer.disconnect();running.forEach(animation=>animation.cancel());running.clear()}});
 }
-function init({page=false}={}){if(document.documentElement.dataset.ferrariUiReady)return;document.documentElement.dataset.ferrariUiReady='true';icons();const menu=document.getElementById('property-menu'),nav=document.getElementById('main-nav'),toggle=document.getElementById('menu-btn');
+function init({page=false}={}){if(document.documentElement.dataset.ferrariUiReady)return;document.documentElement.dataset.ferrariUiReady='true';icons();
+const stalePromo=document.querySelector('.seasonal-promo[href*="black-november"]');
+if(stalePromo){const date=document.createElement('span');date.className='catalog-updated';date.textContent='Estoque EMCCAMP · 03/12/2026';stalePromo.replaceWith(date);}
+const teamFacts=document.querySelector('.team-page .team-facts');
+if(teamFacts&&!teamFacts.nextElementSibling?.classList.contains('team-seasonal-note')){const note=document.createElement('aside');note.className='team-seasonal-note';note.innerHTML='<span class="seasonal-mark">✦</span><div><strong>Especial de Natal Ferrari</strong><p>Vision Penha em destaque. Consulte unidades e condições pelo espelho EMCCAMP com referência de 03/12/2026.</p></div><a href="/imoveis/vision/">Abrir Vision Penha ↗</a>';teamFacts.after(note);}
+const menu=document.getElementById('property-menu'),nav=document.getElementById('main-nav'),toggle=document.getElementById('menu-btn');
 if(toggle)toggle.addEventListener('click',event=>{event.stopPropagation();const opened=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',!opened);toggle.setAttribute('aria-label',opened?'Abrir menu':'Fechar menu');nav.classList.toggle('open',!opened)});
 document.addEventListener('click',e=>{if(menu?.open&&!menu.contains(e.target))menu.open=false;if(nav?.classList.contains('open')&&!nav.contains(e.target)&&!toggle.contains(e.target)){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Abrir menu')}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(menu?.open){menu.open=false;menu.querySelector('summary').focus()}if(nav?.classList.contains('open')){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Abrir menu');toggle.focus()}}});
