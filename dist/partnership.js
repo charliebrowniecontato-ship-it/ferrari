@@ -54,7 +54,16 @@ if(form){
   finally{progress.hidden=true;busy=false}
  });
  fetch('/api/parcerias',{cache:'no-store'}).then(async response=>{if(!response.ok)throw Error();return response.json()}).then(config=>{
-  if(!config.enabled)return;
+  if(!config.enabled){
+   form.hidden=true;
+   const stepper=form.parentElement.querySelector('.form-progress');if(stepper)stepper.hidden=true;
+   const preview=document.querySelector('.partner-preview');if(preview)preview.hidden=true;
+   const title=document.createElement('strong'),message=document.createElement('p'),link=document.createElement('a');
+   title.textContent='Cadastro digital temporariamente indisponível';
+   message.textContent='Para iniciar uma parceria, fale diretamente com a Equipe Ferrari pelo WhatsApp. A equipe orientará sobre as informações e os documentos necessários.';
+   link.className='btn btn-dark';link.href='https://wa.me/5511954909531?text='+encodeURIComponent('Olá! Quero iniciar uma parceria da minha imobiliária com a Equipe Ferrari. Como posso prosseguir?');link.target='_blank';link.rel='noopener noreferrer';link.textContent='Conversar pelo WhatsApp';
+   notice.replaceChildren(title,message,link);return;
+  }
   const allowed=new Set(['cnpj','contrato','creci','complemento']);documents=Array.isArray(config.documents)?config.documents.filter(doc=>allowed.has(doc.id)&&typeof doc.label==='string'&&typeof doc.required==='boolean'):[];
   if(!documents.length||new Set(documents.map(d=>d.id)).size!==documents.length)return;
   maxFileBytes=Math.min(2097152,Number(config.maxFileBytes)||2097152);
