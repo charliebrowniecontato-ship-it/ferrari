@@ -43,6 +43,7 @@ function init({page=false}={}){if(document.documentElement.dataset.ferrariUiRead
 const stalePromo=document.querySelector('.seasonal-promo[href*="black-november"]');
 if(stalePromo){const date=document.createElement('span');date.className='catalog-updated';date.textContent='Estoque EMCCAMP · 03/12/2026';stalePromo.replaceWith(date);}
 const teamFacts=document.querySelector('.team-page .team-facts');
+if(teamFacts){if(teamFacts.children[1])teamFacts.children[1].innerHTML='<strong>14</strong> books na biblioteca';if(teamFacts.children[2])teamFacts.children[2].innerHTML='<strong>03/12/2026</strong> referência EMCCAMP';}
 if(teamFacts&&!teamFacts.nextElementSibling?.classList.contains('team-seasonal-note')){const note=document.createElement('aside');note.className='team-seasonal-note';note.innerHTML='<span class="seasonal-mark">✦</span><div><strong>Especial de Natal Ferrari</strong><p>Vision Penha em destaque. Consulte unidades e condições pelo espelho EMCCAMP com referência de 03/12/2026.</p></div><a href="/imoveis/vision/">Abrir Vision Penha ↗</a>';teamFacts.after(note);}
 const menu=document.getElementById('property-menu'),nav=document.getElementById('main-nav'),toggle=document.getElementById('menu-btn');
 if(toggle)toggle.addEventListener('click',event=>{event.stopPropagation();const opened=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',!opened);toggle.setAttribute('aria-label',opened?'Abrir menu':'Fechar menu');nav.classList.toggle('open',!opened)});
