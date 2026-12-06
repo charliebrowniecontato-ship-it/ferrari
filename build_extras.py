@@ -5,6 +5,8 @@ import json
 def build_extra_pages(out, head, header, footer, props, wa, absolute_assets):
     def page(path,title,description,content):
         target=out/path.strip('/');target.mkdir(exist_ok=True)
+        if path=='/atendimento/':
+            content=content.replace('<div class="planning-layout">','<aside class="team-seasonal-note"><span class="seasonal-mark">✦</span><div><strong>Especial de Natal Ferrari</strong><p>Conheça o Vision Penha, pronto para morar. Estoque de referência EMCCAMP em 03/12/2026.</p></div><a href="/imoveis/vision/">Ver Vision Penha ↗</a></aside><div class="planning-layout">')
         html='<!doctype html><html lang="pt-BR">'+head(title,description,path,'tools')+'<script src="/site-tools.js" defer></script><body><a class="skip" href="#inicio">Pular para o conteúdo</a>'+header+content+footer+'</body></html>'
         (target/'index.html').write_text(absolute_assets(html))
     options=''.join(f'<option value="{p["id"]}">{p["name"]}</option>' for p in props)

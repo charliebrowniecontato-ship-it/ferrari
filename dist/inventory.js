@@ -30,15 +30,7 @@ window.FerrariInventory = (() => {
   const money = amount => currency.format(amount);
   const price = amount => amount ? `A partir de ${money(amount)}` : 'Preço sob consulta';
 
-  function offerHTML(entry, expanded = false) {
-    const discount = entry.blackNovember?.discount;
-    if (!discount) return '';
-    return `<div class="inventory-offer">
-      <small>Black November EMCCAMP</small>
-      <strong>${money(discount)} de desconto</strong>
-      ${expanded ? '<p>Em unidades participantes. Consulte com o Ferrari a elegibilidade e o valor final.</p>' : ''}
-    </div>`;
-  }
+  function offerHTML() { return ''; }
 
   function optionsHTML(entry) {
     if (!entry) return '<p>Sem unidades disponíveis no momento. <a href="/#imoveis">Veja outras opções</a>.</p>';
