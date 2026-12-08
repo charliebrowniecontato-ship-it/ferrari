@@ -290,7 +290,7 @@
       2
     ],
     "area": "42 a 45",
-    "status": "Pronto para morar",
+    "status": "100% Vendido",
     "delivery": null,
     "description": "Seu novo endereço na Vila Prudente, com lazer para toda a família.",
     "amenities": [
@@ -301,7 +301,7 @@
       "Playground",
       "Espaço relax"
     ],
-    "highlight": "Piscina e lazer",
+    "highlight": "Todas as unidades vendidas",
     "address": "Rua Marcello Müller, 200",
     "links": {
       "map": "https://maps.app.goo.gl/X7iuomXZs5G68V5b6",
@@ -353,7 +353,8 @@
         "width": 1920
       }
     ],
-    "salesOffice": "Av. Prof. Luiz Ignacio Anhaia Mello, 1860"
+    "salesOffice": "Av. Prof. Luiz Ignacio Anhaia Mello, 1860",
+    "soldOut": true
   },
   {
     "id": "origem",
@@ -510,8 +511,8 @@
       2
     ],
     "area": "43 a 47",
-    "status": "Pronto para morar",
-    "delivery": null,
+    "status": "Entregue",
+    "delivery": "Entregue",
     "description": "Dois dormitórios, opções com suíte e lazer para seu próximo capítulo.",
     "amenities": [
       "Piscina",
