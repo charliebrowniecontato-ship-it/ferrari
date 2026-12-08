@@ -51,6 +51,7 @@ function renderHero(){
  if(!data)return;
  const heroImage=$('#hero-image');
  document.querySelector('.hero').classList.toggle('hero-launch-slide',!isVision);
+ $('#hero-image-credit').hidden=!isVision;
  if(isVision&&p){
   heroImage.srcset=(p.responsive||[]).map(image=>`/${image.src} ${image.width}w`).join(', ');
   heroImage.sizes='(max-width: 900px) 100vw, 67vw';
