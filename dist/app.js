@@ -19,7 +19,7 @@ let favorites=new Set();try{const v=JSON.parse(localStorage.getItem('ferrari-fav
 let featureIds=[];
 let inventoryState='loading';
 const inventoryUI=window.FerrariInventory;
-const featuredOrder=['vision','origem','view','sinfonia','atlas','line-praca','mob-barra','origem','mob-campo','iconico','line-parada','serena','altus','villagio','view','nostro'];
+const featuredOrder=['sinfonia','atlas','line-praca','mob-barra','origem','mob-campo','iconico','line-parada','serena','villagio','view','nostro','vision','altus'];
 const regions={all:'Todas as regiões',sul:'Zona Sul',leste:'Zona Leste',oeste:'Zona Oeste',norte:'Zona Norte',jundiai:'Jundiaí'};
 const bedsLabel=p=>p.beds.length>1?p.beds.join(', ').replace(/, (\d+)$/,' e $1')+' dormitórios':p.beds.length===1?`${p.beds[0]} dormitório${p.beds[0]>1?'s':''}`:escapeHTML(p.inventory.options[0].label);
 let toastTimer;
@@ -105,10 +105,10 @@ async function startCatalog() {
    area:inventoryUI.area(entry.options),
    maxArea:Math.max(0,...entry.options.map(option=>option.areaMax??option.areaMin??0)),
    delivery:entry.delivery,
-   status:entry.delivery==='Entregue'?'Pronto para morar':p.status};
+   status:entry.delivery==='Entregue'?'Entregue':p.status};
  });
  inventoryState='ready';
- featureIds=['vision','origem','view'].filter(id=>properties.some(p=>p.id===id));
+ featureIds=['sinfonia','atlas','line-praca'].filter(id=>properties.some(p=>p.id===id));
  if(!featureIds.length && properties.length) featureIds=[properties[0].id];
  $('.hero-feature').hidden=!featureIds.length;
  $('#hero-prev').hidden=$('#hero-next').hidden=featureIds.length<2;
