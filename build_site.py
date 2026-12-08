@@ -21,7 +21,7 @@ fbq('track', 'PageView');
 META_PIXEL_NOSCRIPT='''<noscript><img height="1" width="1" style="display:none" alt=""
 src="https://www.facebook.com/tr?id=1644053697266484&amp;ev=PageView&amp;noscript=1"
 /></noscript>'''
-OUT=Path('dist');source=Path('src/home.html').read_text();props=json.loads((OUT/'properties.json').read_text());byid={p['id']:p for p in props};ORDER=['vision','sinfonia','atlas','line-praca','mob-barra','origem','mob-campo','iconico','line-parada','serena','altus','villagio','view','nostro'];ordered=[byid[i] for i in ORDER]
+OUT=Path('dist');source=Path('src/home.html').read_text();props=json.loads((OUT/'properties.json').read_text());byid={p['id']:p for p in props};ORDER=['sinfonia','atlas','line-praca','mob-barra','origem','mob-campo','iconico','line-parada','serena','villagio','view','nostro','vision','altus'];ordered=[byid[i] for i in ORDER]
 wa=lambda msg:'https://wa.me/5511954909531?text='+quote(msg,safe='')
 pageurl=lambda p:BASE+'/imoveis/'+p['id']+'/'
 beds=lambda p:' e '.join(map(str,p['beds']))+' dormitórios' if len(p['beds'])>1 else f"{p['beds'][0]} dormitório"+('s' if p['beds'][0]>1 else '')
