@@ -33,7 +33,44 @@ function scrollToCatalog(){document.getElementById('imoveis').scrollIntoView({be
 function resetFilters(){filters={region:'all',beds:'all',status:'all',saved:false,q:''};visibleCount=6;$('#sort-select').value='featured';renderCards()}
 function showDialog(dialog){if(!dialog.open)dialog.showModal()}
 function openDetail(id){const p=properties.find(x=>x.id===id);if(!p)return;const l=p.links;$('#detail-content').innerHTML=`<div class="detail-top"><div class="detail-photo"><img id="detail-photo" src="${p.image}" alt="Perspectiva ilustrativa de ${p.name}" width="700" height="440" ${window.FerrariUI.imageAttributes(p,'(max-width: 900px) 100vw, 50vw')}><small>Imagem ilustrativa</small>${p.facade!==p.image?`<button class="photo-toggle" data-photo="${p.id}" aria-pressed="false">${icon('image')} Ver fachada</button>`:''}</div><div class="detail-info"><p class="eyebrow"><span></span>${p.neighborhood.toUpperCase()} · ${p.city.toUpperCase()}</p><h2 id="detail-title">${p.name}</h2><span class="detail-status">${p.status}</span><p>${p.description}</p><div class="detail-specs"><div><small>Plantas</small>${bedsLabel(p)}</div><div><small>Áreas disponíveis</small>${p.area?p.area+' m²':'Consultar'}</div><div><small>Diferencial</small>${p.highlight}</div><div><small>${p.delivery && p.delivery!=='Entregue'?'Previsão de entrega':'Fase'}</small>${p.delivery||p.status}</div></div><p class="detail-address">${icon('pin')}${p.address}</p>${p.salesOffice?`<p class="detail-address">${icon('pin')}Plantão: ${p.salesOffice}</p>`:''}<a class="btn btn-red" href="${wa(`Olá! Tenho interesse no ${p.name}, em ${p.neighborhood}. Gostaria de consultar valores, disponibilidade e condições.`)}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} Fale com o Ferrari ${icon('arrow-up-right')}</a><a class="text-link" href="${wa(`Olá! Gostaria de agendar uma visita ao ${p.name}. Quais são as possibilidades?`)}" target="_blank" rel="noopener noreferrer">Quero agendar uma visita ${icon('arrow-right')}</a><a class="text-link planning-link" href="/atendimento/?imovel=${p.id}">Preparar meu atendimento ${icon('arrow-right')}</a><div class="detail-utilities"><a href="/imoveis/${p.id}/">Página completa ${icon('arrow-up-right')}</a><button data-share="${p.id}">${icon('share')} Compartilhar</button></div></div></div><section class="inventory-section detail-inventory" aria-label="Unidades disponíveis"><h3>Unidades disponíveis</h3>${inventoryUI.optionsHTML(p.inventory)}</section><div class="detail-bottom"><div><h3>Mais possibilidades no dia a dia.</h3><div class="amenities">${p.amenities.map(a=>`<span>${icon('check')}${a}</span>`).join('')}</div></div><div><h3>Explore os detalhes.</h3><div class="resource-links">${l.tour?`<a href="${l.tour}" target="_blank" rel="noopener noreferrer">${icon('play')}Tour virtual</a>`:''}${l.book?`<a href="${l.book}" target="_blank" rel="noopener noreferrer">${icon('file')}Apresentação</a>`:''}${l.imagens?`<a href="${l.imagens}" target="_blank" rel="noopener noreferrer">${icon('image')}Mais imagens</a>`:''}${l.map?`<a href="${l.map}" target="_blank" rel="noopener noreferrer">${icon('pin')}Ver localização</a>`:''}</div><p>Imagens ilustrativas. Confirme metragens, itens incluídos, disponibilidade, endereço e previsões com o atendimento.<br><small>Referências: books EMCCAMP fornecidos em outubro/2026.</small></p></div></div>`;$('#detail-dialog').setAttribute('aria-labelledby','detail-title');showDialog($('#detail-dialog'));history.replaceState(null,'',`#imovel/${p.id}`)}
-function renderHero(){const p=properties.find(x=>x.id===featureIds[heroIndex]);if(!p)return;const heroImage=$('#hero-image');heroImage.srcset=(p.responsive||[]).map(image=>`/${image.src} ${image.width}w`).join(', ');heroImage.sizes='(max-width: 900px) 100vw, 67vw';heroImage.src=p.image;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('#hero-image').animate([{opacity:.45},{opacity:1}],{duration:450,easing:'ease-out'});$('#hero-image').alt=`Perspectiva ilustrativa de ${p.name}`;$('#hero-location').textContent=`${p.regionLabel.toUpperCase()} · ${p.city.toUpperCase()}`;$('#hero-name').textContent=p.name;$('.hero-property').dataset.open=p.id;$('#hero-spec').textContent=`${bedsLabel(p)} · ${inventoryUI.price(p.inventory.price)}`;$('#hero-number').innerHTML=`0${heroIndex+1} <small>/ ${String(featureIds.length).padStart(2,'0')}</small>`;$('.hero-progress').innerHTML=featureIds.map((_,i)=>`<b style="background:${i===heroIndex?'#fff':'#ffffff50'}"></b>`).join('')}
+function renderHero(){
+ const id=featureIds[heroIndex];
+ const vision=properties.find(x=>x.id==='vision');
+ const launchSlides={
+  'vibe':{name:'Vibe',location:'PENHA · SÃO PAULO',spec:'Entrega 2026 · Informações comerciais sob consulta',eyebrow:'LANÇAMENTO EM DESTAQUE · FERRARI',title:'Vibe<br><em>Entrega 2026.</em>',description:'Um dos empreendimentos em destaque da Ferrari na Penha. Consulte as informações comerciais com nossa equipe.',cta:'Consultar Vibe',url:wa('Olá! Quero receber informações sobre o Vibe, na Penha.')},
+  'prime-penha':{name:'Prime Penha',location:'PENHA · SÃO PAULO',spec:'Entrega 2026 · Informações comerciais sob consulta',eyebrow:'LANÇAMENTO EM DESTAQUE · FERRARI',title:'Prime Penha<br><em>Entrega 2026.</em>',description:'Conheça o destaque Prime Penha e consulte as informações comerciais disponíveis com nossa equipe.',cta:'Consultar Prime Penha',url:wa('Olá! Quero receber informações sobre o Prime Penha.')}
+ };
+ const isVision=id==='vision';
+ const p=isVision?vision:null;
+ const data=isVision&&p?{
+  name:p.name,location:'PENHA · SÃO PAULO',spec:`${bedsLabel(p)} · ${p.delivery==='Entregue'?'Empreendimento entregue':'Consulte a fase atual'}`,
+  eyebrow:'IMÓVEL EM DESTAQUE · PRONTO PARA MORAR',title:'Vision Penha<br><em>Pronto para morar.</em>',
+  description:'Conheça o empreendimento entregue na Penha e consulte as unidades e condições disponíveis.',
+  cta:'Conheça o Vision Penha',url:'/imoveis/vision/'
+ }:launchSlides[id];
+ if(!data)return;
+ const heroImage=$('#hero-image');
+ document.querySelector('.hero').classList.toggle('hero-launch-slide',!isVision);
+ if(isVision&&p){
+  heroImage.srcset=(p.responsive||[]).map(image=>`/${image.src} ${image.width}w`).join(', ');
+  heroImage.sizes='(max-width: 900px) 100vw, 67vw';
+  heroImage.src=p.image;
+  heroImage.alt='Perspectiva ilustrativa do Vision Penha';
+ }
+ $('#hero-location').textContent=data.location;
+ $('#hero-name').textContent=data.name;
+ $('#hero-property').href=data.url;
+ $('#hero-spec').textContent=data.spec;
+ $('#hero-title').innerHTML=data.title;
+ $('.hero-copy .eyebrow').innerHTML='<span></span> '+data.eyebrow;
+ $('#hero-description').textContent=data.description;
+ $('#hero-cta').href=data.url;
+ $('#hero-cta').innerHTML=data.cta+' <i data-icon="arrow-right"></i>';
+ hydrateIcons($('.hero-copy'));
+ $('#hero-number').innerHTML=`0${heroIndex+1} <small>/ 0${featureIds.length}</small>`;
+ $('.hero-progress').innerHTML=featureIds.map((_,i)=>`<b class="${i===heroIndex?'is-active':''}"></b>`).join('');
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&heroImage.animate&&!document.querySelector('.hero').classList.contains('hero-launch-slide'))heroImage.animate([{opacity:.45},{opacity:1}],{duration:450,easing:'ease-out'});
+}
 function updateCompare(){const selected=properties.filter(p=>compare.has(p.id));$('#compare-bar').hidden=selected.length===0;$('#compare-label').textContent=`${selected.length} ${selected.length===1?'imóvel':'imóveis'} selecionado${selected.length>1?'s':''}`;$('#compare-names').textContent=selected.map(p=>p.name).join(' · ');$('#open-compare').disabled=selected.length<2;$('#open-compare').title=selected.length<2?'Selecione pelo menos 2 imóveis':'Comparar imóveis selecionados';}
 function openCompare(){const selected=properties.filter(p=>compare.has(p.id));if(selected.length<2)return;$('#compare-content').innerHTML=`<div class="compare-grid" style="grid-template-columns:repeat(${selected.length},minmax(0,1fr))">${selected.map(p=>`<article class="compare-item"><img src="${p.image}" alt="${p.name}" width="700" height="440"><h3>${p.name}</h3><p>${p.neighborhood} · ${p.regionLabel}</p><dl><div><dt>Planta</dt><dd>${bedsLabel(p)}</dd></div><div><dt>Área</dt><dd>${p.area?p.area+' m²':'Consultar'}</dd></div><div><dt>Fase</dt><dd>${p.status}</dd></div><div><dt>Entrega prevista</dt><dd>${p.delivery||'Consultar unidade'}</dd></div><div><dt>Destaque</dt><dd>${p.highlight}</dd></div></dl><a class="btn btn-red" href="${wa(`Olá! Estou comparando ${selected.map(x=>x.name).join(', ')} e gostaria de saber mais sobre o ${p.name}.`)}" target="_blank" rel="noopener noreferrer">Fale com o Ferrari ${icon('arrow-up-right')}</a></article>`).join('')}</div>`;showDialog($('#compare-dialog'))}
 let quizStep=0,quizAnswers={region:null,beds:null,status:null};
@@ -46,7 +83,7 @@ $('#main-nav').addEventListener('click',e=>{if(e.target.closest('a')){$('#main-n
 $('#search-form').addEventListener('submit',e=>{e.preventDefault();filters={q:$('#catalog-search').value,region:$('#region-select').value,beds:$('#beds-select').value,status:$('#status-select').value,saved:false,campaign:filters.campaign};visibleCount=6;renderCards();scrollToCatalog()});
 $('#sort-select').addEventListener('change',renderCards);$('#clear-filters').addEventListener('click',resetFilters);$('#load-more').addEventListener('click',()=>{const previous=visibleCount;visibleCount=properties.length;renderCards();document.querySelectorAll('.card-title')[previous]?.focus({preventScroll:true})});
 $('#favorites-filter').addEventListener('click',()=>{filters.saved=!filters.saved;visibleCount=properties.length;renderCards()});$('#saved-btn').addEventListener('click',()=>{filters={region:'all',beds:'all',status:'all',saved:true,q:''};visibleCount=properties.length;renderCards();scrollToCatalog()});
-$('#hero-next').addEventListener('click',()=>{heroIndex=(heroIndex+1)%featureIds.length;renderHero()});$('#hero-prev').addEventListener('click',()=>{heroIndex=(heroIndex+featureIds.length-1)%featureIds.length;renderHero()});
+let heroTimer;function advanceHero(){if(featureIds.length<2)return;heroIndex=(heroIndex+1)%featureIds.length;renderHero()}function restartHero(){clearInterval(heroTimer);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)heroTimer=setInterval(advanceHero,7000)}$('#hero-next').addEventListener('click',()=>{heroIndex=(heroIndex+1)%featureIds.length;renderHero();restartHero()});$('#hero-prev').addEventListener('click',()=>{heroIndex=(heroIndex+featureIds.length-1)%featureIds.length;renderHero();restartHero()});document.querySelector('.hero').addEventListener('mouseenter',()=>clearInterval(heroTimer));document.querySelector('.hero').addEventListener('mouseleave',restartHero);document.querySelector('.hero').addEventListener('focusin',()=>clearInterval(heroTimer));document.querySelector('.hero').addEventListener('focusout',restartHero);
 $('#open-compare').addEventListener('click',openCompare);$('#clear-compare').addEventListener('click',()=>{compare.clear();updateCompare();renderCards()});
 $('#open-quiz').addEventListener('click',()=>{quizStep=0;quizAnswers={region:null,beds:null,status:null};renderQuiz();showDialog($('#quiz-dialog'))});
 $('#privacy-btn').addEventListener('click',()=>showDialog($('#privacy-dialog')));$('#erase-favorites').addEventListener('click',()=>{favorites.clear();persistFavorites();renderCards();toast('Seus favoritos foram apagados deste navegador.')});
@@ -108,11 +145,12 @@ async function startCatalog() {
    status:entry.delivery==='Entregue'?'Entregue':p.status};
  });
  inventoryState='ready';
- featureIds=['sinfonia','atlas','line-praca'].filter(id=>properties.some(p=>p.id===id));
- if(!featureIds.length && properties.length) featureIds=[properties[0].id];
+ featureIds=['vision','vibe','prime-penha'].filter(id=>id==='vibe'||id==='prime-penha'||properties.some(p=>p.id===id));
+ heroIndex=0;
  $('.hero-feature').hidden=!featureIds.length;
  $('#hero-prev').hidden=$('#hero-next').hidden=featureIds.length<2;
  renderHero();
+ restartHero();
  $('#available-projects').textContent=properties.length;
  $('#property-grid').hidden=false;
  renderCards();
