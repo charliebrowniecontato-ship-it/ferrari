@@ -92,10 +92,7 @@ for p in props:
  if p['facade']==p['image']:content=re.sub(r'<button class="photo-toggle".*?</button>','',content,flags=re.S)
  availability=f'<section class="inventory-section" id="disponibilidade" data-inventory-property="{p["id"]}" aria-labelledby="inventory-title"><h2 id="inventory-title">Unidades disponíveis</h2><div data-inventory-content role="status" aria-live="polite">Consultando disponibilidade…</div><noscript><p>Ative o JavaScript ou consulte a equipe pelo WhatsApp.</p></noscript></section>'
  content=content.replace('<section class="detail-bottom',availability+'<section class="detail-bottom')
- if False:
-  christmas='<aside class="christmas-campaign vision-christmas"><div class="christmas-copy"><p class="campaign-kicker">ESPECIAL DE NATAL · VISION PENHA</p><h3>Seu novo capítulo começa em casa.</h3><p>O Vision Penha está pronto para morar. Consulte as unidades disponíveis e converse com o Ferrari sobre as condições vigentes.</p><small>Referência de estoque EMCCAMP: 03/12/2026 · 39 unidades livres no snapshot. Preço e disponibilidade sujeitos a confirmação.</small></div><a class="btn btn-dark" href="https://wa.me/5511954909531?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20Vision%20Penha%20e%20quero%20consultar%20as%20condi%C3%A7%C3%B5es%20de%20Natal." target="_blank" rel="noopener noreferrer">Consultar condições <i data-icon="arrow-up-right"></i></a></aside>'
-  content=content.replace(availability,availability+christmas)
-
+ 
  content=content.replace('<section class="related-section',gallery+'<section hidden class="related-section')
  content=content.replace('<p class="detail-address">',f'<p class="area-note">{p.get("areaNote","")}</p><p class="detail-address">')
  content=content.replace('<div class="detail-utilities">',f'<a class="text-link" href="#disponibilidade">Ver unidades disponíveis <i data-icon="arrow-down"></i></a><a class="text-link planning-link" href="/atendimento/?imovel={p["id"]}">Preparar meu atendimento <i data-icon="arrow-right"></i></a><div class="detail-utilities">')
@@ -113,7 +110,7 @@ notfound='''<main class="wrap not-found" id="inicio"><p class="eyebrow"><span></
 from build_extras import build_extra_pages
 build_extra_pages(OUT,makehead,header,footer,props,wa,absolute_assets)
 # Sitemap contains only existing canonical HTML URLs, with no query strings or fragments.
-urls=[BASE+'/']+[pageurl(p) for p in ordered]+[BASE+'/privacidade/',BASE+'/atendimento/',BASE+'/equipe/']
+urls=[BASE+'/']+[pageurl(p) for p in ordered]+[BASE+'/pre-cadastro/amelia-residence/',BASE+'/pre-cadastro/penha-boulevard/',BASE+'/privacidade/',BASE+'/atendimento/',BASE+'/equipe/']
 ET.register_namespace('','http://www.sitemaps.org/schemas/sitemap/0.9');tree=ET.Element('{http://www.sitemaps.org/schemas/sitemap/0.9}urlset')
 for url in urls:
  item=ET.SubElement(tree,'{http://www.sitemaps.org/schemas/sitemap/0.9}url');ET.SubElement(item,'{http://www.sitemaps.org/schemas/sitemap/0.9}loc').text=url
