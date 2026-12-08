@@ -252,7 +252,7 @@
 .launch-highlights{position:relative;padding:clamp(24px,3vw,38px);border:1px solid #eadfc7;border-radius:22px;background:linear-gradient(145deg,#fffdf8,#f8f4eb)}
 .launch-highlights:before{content:"✦  🎄  ✦";position:absolute;right:28px;top:18px;color:#b79b61;font-size:14px;letter-spacing:8px;opacity:.7}
 .launch-highlights .prelaunch-card{position:relative;border-color:#e5d8bd;background:#fff;box-shadow:0 12px 28px #392b1710}
-.launch-card{overflow:hidden}
+.launch-card{overflow:hidden;position:relative}
 .launch-card:after{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#1e5b3b,#d6b66e,#b7242d)}
 .launch-card-symbol{position:absolute;right:22px;top:18px;font-size:24px;opacity:.72}
 .launch-highlights .prelaunch-tag{background:#f5eddb;color:#755b27}
