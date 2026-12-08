@@ -329,3 +329,73 @@
 }
 
 @media(max-width:600px){.hero .image-credit{bottom:185px}.hero-launch-slide .image-credit{display:none}}
+
+/* Christmas lighting: small warm bulbs along the navigation, not decorative emoji. */
+.header-christmas{isolation:isolate;border-bottom:1px solid #d8c28c55}
+.header-christmas:before{content:"";position:absolute;z-index:4;top:0;left:0;right:0;height:13px;pointer-events:none;background:
+ radial-gradient(circle at 2% 7px,#e9c778 0 2px,transparent 3.5px),
+ radial-gradient(circle at 8% 9px,#fff0bd 0 2px,transparent 3.5px),
+ radial-gradient(circle at 14% 6px,#b72c32 0 2px,transparent 3.5px),
+ radial-gradient(circle at 20% 9px,#e9c778 0 2px,transparent 3.5px),
+ radial-gradient(circle at 26% 6px,#fff0bd 0 2px,transparent 3.5px),
+ radial-gradient(circle at 32% 9px,#2f6847 0 2px,transparent 3.5px),
+ radial-gradient(circle at 38% 6px,#e9c778 0 2px,transparent 3.5px),
+ radial-gradient(circle at 44% 9px,#fff0bd 0 2px,transparent 3.5px),
+ radial-gradient(circle at 50% 6px,#b72c32 0 2px,transparent 3.5px),
+ radial-gradient(circle at 56% 9px,#e9c778 0 2px,transparent 3.5px),
+ radial-gradient(circle at 62% 6px,#fff0bd 0 2px,transparent 3.5px),
+ radial-gradient(circle at 68% 9px,#2f6847 0 2px,transparent 3.5px),
+ radial-gradient(circle at 74% 6px,#e9c778 0 2px,transparent 3.5px),
+ radial-gradient(circle at 80% 9px,#fff0bd 0 2px,transparent 3.5px),
+ radial-gradient(circle at 86% 6px,#b72c32 0 2px,transparent 3.5px),
+ radial-gradient(circle at 92% 9px,#e9c778 0 2px,transparent 3.5px),
+ radial-gradient(circle at 98% 6px,#fff0bd 0 2px,transparent 3.5px);
+ filter:drop-shadow(0 0 3px #e6c16a88);animation:holidayTwinkle 2.8s ease-in-out infinite alternate}
+.header-christmas:after{content:"";position:absolute;z-index:3;bottom:-1px;left:0;right:0;height:2px;background:linear-gradient(90deg,#1d5639,#d5b56e,#a8262d,#d5b56e,#1d5639);opacity:.85}
+.header-christmas .nav-wrap{padding-top:13px}
+@keyframes holidayTwinkle{0%{opacity:.72;filter:brightness(.9) drop-shadow(0 0 2px #e6c16a55)}50%{opacity:1;filter:brightness(1.3) drop-shadow(0 0 5px #e6c16aaa)}100%{opacity:.82;filter:brightness(1.05) drop-shadow(0 0 3px #e6c16a77)}}
+@media(prefers-reduced-motion:reduce){.header-christmas:before{animation:none}}
+/* Clearer catalog hierarchy and editorial delivery cards. */
+.catalog{padding-top:78px}
+.catalog .section-top{align-items:flex-end;margin-bottom:32px}
+.catalog .section-top>div{max-width:560px}
+.catalog .section-description{max-width:440px;font-size:13px;line-height:1.8}
+.delivery-2027{padding-top:54px}
+.delivery-2027 .section-top{align-items:flex-end;margin-bottom:26px}
+.delivery-2027 .section-top>div{max-width:550px}
+.delivery-2027 .section-description{max-width:430px;font-size:13px;line-height:1.8}
+.delivery-2027 .prelaunch-grid{gap:24px}
+.delivery-card{padding:0 0 27px;overflow:hidden;border:1px solid #e4e4df;border-radius:8px;box-shadow:0 14px 38px #1d261b0b;gap:13px}
+.delivery-card>.prelaunch-tag,.delivery-card>h3,.delivery-card>p,.delivery-card>.btn{margin-left:27px;margin-right:27px}
+.delivery-card>.prelaunch-tag{margin-top:4px}
+.delivery-card h3{font-size:29px;letter-spacing:-.8px}
+.delivery-card p{font-size:13px;min-height:42px}
+.delivery-card .btn{min-height:46px}
+.prelaunch-visual{position:relative;display:flex;align-items:flex-end;height:178px;width:100%;overflow:hidden;padding:18px 25px;background:linear-gradient(130deg,#172b22,#344d3c 62%,#8b7853);isolation:isolate}
+.delivery-card-carrao .prelaunch-visual{background:linear-gradient(130deg,#252c29,#3e5147 58%,#a28a60)}
+.prelaunch-visual:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,#ffffff12 20.2%,transparent 20.8%),linear-gradient(0deg,#0c1c16a8,transparent 65%),repeating-linear-gradient(90deg,transparent 0 46px,#ffffff0c 47px 48px);z-index:-1}
+.prelaunch-visual:after{content:"";position:absolute;right:15%;bottom:-28px;width:34%;height:145px;border:1px solid #e5d2a066;transform:skewY(-9deg);box-shadow:0 0 0 12px #e5d2a010,0 0 0 25px #e5d2a00b}
+.visual-building{position:absolute;right:28%;bottom:0;width:20%;height:78%;border:1px solid #e8d9b4a6;background:linear-gradient(90deg,#ffffff0d,#ffffff1b);clip-path:polygon(8% 0,100% 8%,100% 100%,0 100%,0 12%);box-shadow:inset 0 0 0 7px #ffffff08}
+.visual-building:before{content:"";position:absolute;inset:14px 8px 0;background:repeating-linear-gradient(90deg,transparent 0 13px,#e7d8b755 14px 15px),repeating-linear-gradient(0deg,transparent 0 17px,#e7d8b755 18px 19px)}
+.visual-building:after{content:"";position:absolute;left:-42%;bottom:0;width:38%;height:62%;border:1px solid #e8d9b488;background:#ffffff0b}
+.visual-index{position:absolute;top:17px;left:24px;color:#f0d9a3;font:500 13px/1 Georgia,serif;letter-spacing:1px}
+.visual-caption{position:relative;color:#ffffffc9;font-size:8px;letter-spacing:1.8px}
+.delivery-card .prelaunch-tag{background:#f7eee0;color:#80622c}
+.delivery-card-tatuape,.delivery-card-carrao{position:relative}
+.prelaunch-section{padding-top:70px}
+.prelaunch-section .section-top{align-items:flex-end}
+.prelaunch-section .section-description{max-width:440px;font-size:13px;line-height:1.8}
+.launch-card{border-radius:8px;padding:30px;gap:15px}
+.launch-card h3{font-size:26px}
+.launch-card .btn{margin-top:10px}
+@media(max-width:760px){
+ .header-christmas:before{height:10px;background-size:auto 10px}
+ .header-christmas .nav-wrap{padding-top:10px}
+ .catalog .section-top,.delivery-2027 .section-top,.prelaunch-section .section-top{display:block}
+ .catalog .section-description,.delivery-2027 .section-description,.prelaunch-section .section-description{max-width:100%;margin-top:16px}
+ .delivery-2027{padding-top:36px}
+ .delivery-card{padding-bottom:22px}
+ .prelaunch-visual{height:148px}
+ .delivery-card>.prelaunch-tag,.delivery-card>h3,.delivery-card>p,.delivery-card>.btn{margin-left:21px;margin-right:21px}
+ .launch-card{padding:23px}
+}
