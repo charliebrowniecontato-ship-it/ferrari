@@ -43,7 +43,7 @@ window.FerrariInventory = (() => {
       </li>`;
     }).join('');
     return `${offerHTML(entry, true)}<ul class="inventory-options">${rows}</ul>
-      <p class="inventory-note">Fonte: espelho de vendas da EMCCAMP. Preços e disponibilidade sujeitos a confirmação.</p>`;
+      <p class="inventory-note">Fonte: espelho de vendas da EMCCAMP. Valores de referência, disponibilidade e eventuais descontos individuais sujeitos à confirmação com o Ferrari. Não há desconto geral de Natal.</p>`;
   }
 
   const unavailable = 'A disponibilidade está temporariamente indisponível. Consulte a equipe pelo WhatsApp.';
