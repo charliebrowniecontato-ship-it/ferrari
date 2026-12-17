@@ -428,3 +428,6 @@
 .christmas-launch-section .launch-card .prelaunch-tag{background:#f5eee1;color:#6a4e24}
 @media(max-width:760px){.header-christmas .nav-wrap{padding-top:22px}.header-christmas .brand:after{width:43px;height:31px;left:-6px;top:-12px}.delivery-2027 .section-top:before,.christmas-launch-section .section-top:before{display:none}.christmas-launch-section .launch-card{padding:23px}.delivery-card .prelaunch-visual{height:175px}.hero-christmas .hero-feature{border-radius:9px}}
 @media(prefers-reduced-motion:reduce){.header-christmas:before{animation:none}.delivery-card,.christmas-launch-section .launch-card{transition:none}}
+.managed-card-placeholder,.managed-page-placeholder{display:grid;place-content:center;width:100%;height:100%;min-height:180px;background:#f1efed;color:#625957;font-size:14px;text-align:center}
+.managed-page-placeholder{min-height:260px}
+.managed-gallery .gallery-grid:empty{display:none}
