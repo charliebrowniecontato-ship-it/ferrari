@@ -252,6 +252,7 @@ function renderEditor(project){
       field('Fase da obra',select('status',Object.fromEntries(['Lançamento','Em obras','Pronto para morar','Entregue'].map(k=>[k,k])),prev.status??'Lançamento'))),
     group(field('Dormitórios',input('beds',(prev.beds??[]).join(', '),{maxlength:70,placeholder:'Ex.: 1, 2, 3'})),
       field('WhatsApp comercial',input('whatsapp',prev.whatsapp??'',{type:'tel',maxlength:35,placeholder:'Ex.: 55 11 95490-9531'}),'Se vazio, usa o contato padrão do site.')),
+    !project?.base_slug&&field('Preço inicial (R$)',input('fromPrice',prev.fromPrice??'',{type:'number',min:'1',max:'1000000000',step:'0.01',inputmode:'decimal',placeholder:'Opcional'}),'Deixe em branco para mostrar preço sob consulta.'),
     field('Descrição',el('textarea',{name:'description',maxlength:3500},prev.description??'')),
     field('Comodidades e diferenciais',el('textarea',{name:'amenities',maxlength:3500},(prev.amenities??[]).join('\n')),'Digite um por linha.'),
     el('div',{class:'section'},el('h3',{},'Fotos, PDF e links'),
@@ -283,6 +284,10 @@ function renderEditor(project){
     const beds=trim(form.get('beds'));
     if(beds&&(!/^\d{1,2}(?:[\s,;]+\d{1,2})*$/.test(beds)||beds.split(/[\s,;]+/).map(Number).some(n=>n<1||n>12)))throw new Error('Informe os dormitórios como números separados por vírgula.');
     data.beds=beds?[...new Set(beds.split(/[\s,;]+/).map(Number))]:[];
+    if(!project?.base_slug){
+      const price=Number(form.get('fromPrice'));
+      if(price>0&&price<=1e9)data.fromPrice=price;else delete data.fromPrice;
+    }
     data.amenities=text(form.get('amenities')).split(/\r?\n/).map(trim).filter(Boolean);
     for(const k of ['book','tour','imagens','map'])data.links[k]=trim(form.get(k));
     if(data.image!==text(prev.image))delete data.responsive;

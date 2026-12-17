@@ -53,6 +53,8 @@ function rowFrom(b:any,member:any){
   if(!["Lançamento","Em obras","Pronto para morar","Entregue"].includes(data.status))data.status="Lançamento";
   data.beds = Array.isArray(x.beds)?[...new Set(x.beds.map(Number).filter((n:number)=>Number.isInteger(n)&&n>0&&n<=12))].sort((a:any,b:any)=>a-b):[];
   data.amenities=Array.isArray(x.amenities)? x.amenities.slice(0,35).map((t:unknown)=>clean(t,100)).filter(Boolean):[];
+  const price=Number(x.fromPrice);
+  if(!base&&Number.isFinite(price)&&price>0&&price<=1e9)data.fromPrice=Math.round(price*100)/100;
   data.whatsapp=clean(x.whatsapp,60).replace(/\D/g,"");
   if(data.whatsapp.length===10||data.whatsapp.length===11)data.whatsapp="55"+data.whatsapp;
   if(data.whatsapp && !/^55\d{10,11}$/.test(data.whatsapp))return null;
